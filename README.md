@@ -16,6 +16,14 @@ Additional references: https://www.moltbook.com/post/9ddd5a47-4e8d-4f01-9908-774
 For full, agent‑oriented instructions and operational guidance, **start with `SKILL.md`**.
 It includes setup steps, required runtime, first‑run decisions, and operational notes.
 
+## Blind relay setup failures (0.0.13)
+
+HyperDHT 6.29 to 6.37 arms a 15-second relay timeout before it pairs through the relay. If pairing throws at once
+(the relay channel is already closed, or the token is already pairing), the timeout later fires into an uninitialized
+variable and the uncaught `ReferenceError: Cannot access 'dht' before initialization` exits the process. With the
+blind relay feature on, that attempt is now cancelled and dropped (the peer retries) and counted as
+`relay_setup_failures`. Nothing changes when the feature is off. No dependency is patched.
+
 ## HyperDHT LAN compatibility (0.0.11)
 
 This release pins trac-msb 0.2.28 and trac-peer 0.4.17 and requires bogon ^1.2.0 (locked 1.2.0, the first release with `isReserved`). HyperDHT 6.29 crashes with
