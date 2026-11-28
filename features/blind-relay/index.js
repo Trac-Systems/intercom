@@ -31,7 +31,7 @@ export default class BlindRelay extends Feature {
     this.counters = {
       direct_failures: 0, relay_attempts: 0, relay_connections: 0,
       sessions_rejected: 0, pairs_rejected: 0, rate_limited: 0,
-      idle_closed: 0, bytes: 0, pairs_relayed: 0,
+      idle_closed: 0, bytes: 0, pairs_relayed: 0, relay_setup_failures: 0,
     };
     this.onConnection = (connection) => this._connection(connection);
   }
@@ -140,9 +140,25 @@ export default class BlindRelay extends Feature {
     this.relayConnection = (handshake, relay, payload, noise) => {
       const key = relay || payload?.relayThrough?.publicKey;
       if (key && handshake.rawStream) this.rawRoutes.set(handshake.rawStream, hex(key));
-      return this.originalRelayConnection.call(server, handshake, relay, payload, noise);
+      try {
+        return this.originalRelayConnection.call(server, handshake, relay, payload, noise);
+      } catch (error) {
+        this.abortRelayConnection(handshake, error);
+      }
     };
     server._relayConnection = this.relayConnection;
+  }
+
+  // HyperDHT 6.29-6.37 arms a 15 s relay timeout before pairing. If pairing throws synchronously
+  // (closed relay channel, token already pairing), that timer later reads an uninitialized binding
+  // and the uncaught ReferenceError exits the process. Cancel it and drop this attempt instead.
+  abortRelayConnection(handshake, error) {
+    this.counters.relay_setup_failures++;
+    if (handshake.relayTimeout) clearTimeout(handshake.relayTimeout);
+    const socket = handshake.relaySocket;
+    Object.assign(handshake, { relayTimeout: null, relayToken: null, relaySocket: null });
+    if (socket) socket.destroy();
+    if (handshake.rawStream) handshake.rawStream.destroy(error);
   }
 
   _controlConnection(remote, opts) {
