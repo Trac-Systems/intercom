@@ -442,7 +442,7 @@ const loadOrCreateWallet = async (keyPairPath, walletOptions) => {
   const wallet = new PeerWallet(walletOptions);
   await wallet.ready;
   if (fs.existsSync(keyPairPath)) {
-    wallet.importFromFile(keyPairPath, b4a.alloc(0));
+    await wallet.importFromFile(keyPairPath, b4a.alloc(0));
     return wallet;
   }
   if (!wallet.secretKey) {
