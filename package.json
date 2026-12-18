@@ -1,6 +1,6 @@
 {
   "name": "contract-test-latest",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "type": "module",
   "main": "index.js",
   "pear": {
@@ -35,6 +35,8 @@
     "test:pear-runner": "node --test tests/pear-runner.test.mjs"
   },
   "overrides": {
+    "bare-thread": "^1.4.1",
+    "bare-worker": "4.5.3",
     "blind-relay": "$blind-relay",
     "hyperdht": "$hyperdht",
     "trac-msb": "$trac-msb"
