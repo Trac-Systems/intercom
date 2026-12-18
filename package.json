@@ -1,6 +1,6 @@
 {
   "name": "contract-test-latest",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "type": "module",
   "main": "index.js",
   "pear": {
@@ -18,8 +18,8 @@
     "pear-runtime": "1.3.1",
     "protomux": "^3.10.1",
     "hyperschema": "1.17.1",
-    "trac-msb": "github:Trac-Systems/main_settlement_bus#a8fdbc9b3c55a9d33a1b7c6e8c300cfbd42bd7f6",
-    "trac-peer": "github:Trac-Systems/trac-peer#601de30344d9d06a4e099b770862254b91fb9b15",
+    "trac-msb": "github:Trac-Systems/main_settlement_bus#111959ad65edbfd68a27bfd23355bd59af2fd228",
+    "trac-peer": "github:Trac-Systems/trac-peer#522b645e0b1ba28a650423753f4de050d3823e95",
     "trac-wallet": "1.0.1",
     "util": "npm:bare-node-util",
     "blind-relay": "1.6.1",

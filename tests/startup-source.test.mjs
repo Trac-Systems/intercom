@@ -31,20 +31,22 @@ test('startup awaits sidechannel and owns the service lifetime', () => {
 
 test('intercom depends on pinned trac-peer and patched released trac-msb', () => {
   assert.equal(packageJson.dependencies['hyperschema'], '1.17.1');
-  assert.equal(packageJson.dependencies['trac-peer'], 'github:Trac-Systems/trac-peer#601de30344d9d06a4e099b770862254b91fb9b15');
-  assert.equal(packageJson.dependencies['trac-msb'], 'github:Trac-Systems/main_settlement_bus#a8fdbc9b3c55a9d33a1b7c6e8c300cfbd42bd7f6');
+  assert.equal(packageJson.dependencies['trac-peer'], 'github:Trac-Systems/trac-peer#522b645e0b1ba28a650423753f4de050d3823e95');
+  assert.equal(packageJson.dependencies['trac-msb'], 'github:Trac-Systems/main_settlement_bus#111959ad65edbfd68a27bfd23355bd59af2fd228');
   assert.equal(packageLock.packages['node_modules/hyperschema'].version, '1.17.1');
   assert.equal(
     packageLock.packages['node_modules/trac-peer'].resolved,
-    'git+ssh://git@github.com/Trac-Systems/trac-peer.git#601de30344d9d06a4e099b770862254b91fb9b15'
+    'git+ssh://git@github.com/Trac-Systems/trac-peer.git#522b645e0b1ba28a650423753f4de050d3823e95'
   );
   assert.equal(
     packageLock.packages['node_modules/trac-msb'].resolved,
-    'git+ssh://git@github.com/Trac-Systems/main_settlement_bus.git#a8fdbc9b3c55a9d33a1b7c6e8c300cfbd42bd7f6'
+    'git+ssh://git@github.com/Trac-Systems/main_settlement_bus.git#111959ad65edbfd68a27bfd23355bd59af2fd228'
   );
-  // trac-peer must pin the same trac-msb, or npm nests a second copy (see the hyperdht test below)
+  // trac-peer must use the same trac-msb, or npm nests a second copy (see the hyperdht test below).
+  // trac-peer 0.5.2 pins the npm release 0.2.32; the root override maps it onto the pinned commit above (v0.2.32).
   assert.equal(packageLock.packages['node_modules/trac-peer'].dependencies['trac-msb'],
-    'github:Trac-Systems/main_settlement_bus#a8fdbc9b3c55a9d33a1b7c6e8c300cfbd42bd7f6');
+    packageLock.packages['node_modules/trac-msb'].version);
+  assert.equal(packageLock.packages['node_modules/trac-peer/node_modules/trac-msb'], undefined);
 });
 
 test('the Hypercore stall fix is applied at install time and re-applied by every root install', () => {
