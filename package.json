@@ -1,6 +1,6 @@
 {
   "name": "contract-test-latest",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "type": "module",
   "main": "index.js",
   "pear": {
@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "b4a": "^1.6.7",
+    "bare-sidecar": "^0.5.18",
     "bare-ws": "2.0.3",
     "compact-encoding": "^2.18.0",
     "crypto": "npm:bare-node-crypto",
