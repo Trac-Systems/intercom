@@ -49,6 +49,7 @@ On first run, the agent must decide the following and persist them:
 8) **Message size guard** (max payload bytes).
 9) **Value transfer usage** (only if needed; requires funded wallet).
 10) **Sample timer** (disabled by default; enable only for demos with `--timer 1` / `INTERCOM_TIMER=1`).
+11) **Home router mode** (disabled by default; ask whether the peer runs on a small home router: `--home-router 1` / `INTERCOM_HOME_ROUTER=1` keeps fewer connections and skips random-port NAT punching for the MSB and the subnet swarm).
 
 These choices should be surfaced as the initial configuration flow for the skill.
 
