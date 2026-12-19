@@ -362,6 +362,14 @@ const timerEnabledRaw =
   env.INTERCOM_TIMER ||
   '';
 const timerEnabled = parseBool(timerEnabledRaw, false);
+// Opt-in home router mode (--home-router 1 / INTERCOM_HOME_ROUTER=1) for nodes behind small consumer routers: both the
+// MSB and the subnet swarm keep fewer connections and skip random-port NAT punching. Off by default; off passes exactly
+// the options used before.
+const homeRouterRaw =
+  (flags['home-router'] && String(flags['home-router'])) ||
+  env.INTERCOM_HOME_ROUTER ||
+  '';
+const homeRouter = parseBool(homeRouterRaw, false);
 
 // Optional: override DHT bootstrap nodes (host:port list) for faster local tests.
 // Note: this affects all Hyperswarm joins (subnet replication + sidechannels).
@@ -412,6 +420,7 @@ const msbConfig = createMsbConfig(MSB_ENV.MAINNET, {
   storesDirectory: msbStoresDirectory,
   enableInteractiveMode: false,
   ...(msbDhtBootstrap ? { dhtBootstrap: msbDhtBootstrap } : {}),
+  ...(homeRouter ? { homeRouter: true } : {}),
 });
 
 const msbBootstrapHex = b4a.toString(msbConfig.bootstrap, 'hex');
@@ -434,6 +443,7 @@ const peerConfig = createPeerConfig(PEER_ENV.MAINNET, {
   enableUpdater: true,
   replicate: true,
   ...(peerDhtBootstrap ? { dhtBootstrap: peerDhtBootstrap } : {}),
+  ...(homeRouter ? { homeRouter: true } : {}),
 });
 
 const loadOrCreateWallet = async (keyPairPath, walletOptions) => {
@@ -467,6 +477,7 @@ const msbWallet = await loadOrCreateWallet(msbConfig.keyPairPath, walletOptions)
 await ensureKeypairFile(peerConfig.keyPairPath, walletOptions);
 
 console.log('=============== STARTING MSB ===============');
+if (homeRouter) console.log('Home router mode: on (fewer connections, no random-port NAT punching).');
 const msb = new MainSettlementBus(msbConfig, msbWallet);
 await msb.ready();
 fanOutValidatorSends(msb.network);

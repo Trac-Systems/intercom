@@ -41,6 +41,7 @@ not protect consumers.
 Use the **Intercom Pear runner** (`npm start -- ...`) for peer startup. It delegates to legacy `pear run` on Pear v2 and uses embedded `pear-runtime` on Pear v3, where `pear run` was removed.
 Follow the steps in `SKILL.md` to install dependencies, run the admin peer, and join peers correctly.
 The sample timer feature is off by default; enable it only for demos with `--timer 1` or `INTERCOM_TIMER=1`.
+Home router mode is off by default; for peers on home connections whose small routers drop DNS and web traffic while the peer runs, enable it with `--home-router 1`, `INTERCOM_HOME_ROUTER=1` or `TRAC_HOME_ROUTER=1` (fewer connections, no random-port NAT punching, for both the MSB and the subnet swarm).
 
 ## Architecture (ASCII map)
 Intercom is a single long-running Pear process that participates in three distinct networking "planes":
